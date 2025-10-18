@@ -1,46 +1,198 @@
-# Getting Started with Create React App
+# Sansa Ticket Management System - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, production-ready React application for managing support tickets with full CRUD operations, file attachments, and real-time status updates.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Ticket Management**: Create, read, update, and delete support tickets
+- **Status Transitions**: Open, In Progress, Resolved, Closed, and Reopen tickets
+- **Priority Levels**: LOW, MEDIUM, HIGH, and CRITICAL priority classifications
+- **File Attachments**: Upload, download, and delete file attachments on tickets
+- **Ticket Assignment**: Assign and unassign tickets to users
+- **Pagination & Sorting**: Efficient data browsing with customizable sorting
+- **Responsive Design**: Mobile-first design using Tailwind CSS
+- **Type Safety**: Full TypeScript implementation
+- **Performance Optimized**: Code splitting, memoization, and React Query caching
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **React 19** - UI Library
+- **TypeScript** - Type safety
+- **React Router v7** - Client-side routing
+- **TanStack Query (React Query)** - Data fetching and caching
+- **Axios** - HTTP client
+- **shadcn/ui** - Component library
+- **Tailwind CSS** - Styling
+- **Sonner** - Toast notifications
+- **Lucide React** - Icon library
+- **date-fns** - Date formatting
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Project Structure
 
-### `npm test`
+```
+src/
+├── components/          # Reusable UI components
+│   ├── ui/             # shadcn/ui base components
+│   ├── StatusBadge.tsx # Status indicator component
+│   ├── PriorityBadge.tsx # Priority indicator component
+│   ├── TicketCard.tsx  # Ticket list item component
+│   ├── LoadingSpinner.tsx # Loading state component
+│   └── ErrorMessage.tsx # Error display component
+├── pages/              # Page components
+│   ├── TicketsList.tsx # Main tickets list page
+│   ├── TicketDetails.tsx # Ticket detail view
+│   └── TicketForm.tsx  # Create/Edit ticket form
+├── services/           # API services
+│   ├── api.ts          # Axios configuration
+│   └── ticketService.ts # Ticket API methods
+├── types/              # TypeScript type definitions
+│   └── ticket.ts       # Ticket-related types
+└── lib/                # Utility functions
+    └── utils.ts        # Helper utilities
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js 16.x or higher
+- npm or yarn
+- Backend API running on `http://localhost:9090` (or configure in `.env`)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd sansa-frontend
+```
 
-### `npm run eject`
+2. Install dependencies:
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+3. Create a `.env` file (optional - defaults to localhost:9090):
+```bash
+cp .env.example .env
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. Start the development server:
+```bash
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+The application will open at `http://localhost:3000`.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+### Available Scripts
 
-## Learn More
+- `npm start` - Start development server
+- `npm build` - Build for production
+- `npm test` - Run tests
+- `npm run eject` - Eject from Create React App (irreversible)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Environment Variables
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```env
+REACT_APP_API_URL=http://localhost:9090
+```
+
+## API Integration
+
+The application integrates with the Sansa Backend API. All API calls are configured in `src/services/ticketService.ts` with the following endpoints:
+
+- `GET /api/tickets` - Get all tickets (paginated)
+- `GET /api/tickets/{id}` - Get single ticket
+- `POST /api/tickets` - Create new ticket
+- `PUT /api/tickets/{id}` - Update ticket
+- `DELETE /api/tickets/{id}` - Delete ticket
+- `POST /api/tickets/{id}/assign` - Assign ticket
+- `POST /api/tickets/{id}/unassign` - Unassign ticket
+- `POST /api/tickets/{id}/resolve` - Mark as resolved
+- `POST /api/tickets/{id}/reopen` - Reopen ticket
+- `POST /api/tickets/{id}/close` - Close ticket
+- `GET /api/tickets/{ticketId}/attachments` - Get attachments
+- `POST /api/tickets/{ticketId}/attachments` - Upload attachment
+- `GET /api/tickets/attachments/{id}/download` - Download attachment
+- `DELETE /api/tickets/attachments/{id}` - Delete attachment
+
+## Performance Optimizations
+
+### Critical Path Optimizations
+
+1. **Code Splitting**: Pages are lazy-loaded to reduce initial bundle size
+   ```typescript
+   const TicketsList = lazy(() => import("./pages/TicketsList"));
+   ```
+
+2. **Component Memoization**: Frequently rendered components use React.memo
+   ```typescript
+   const TicketCard = memo(({ ticket, onClick }) => { ... });
+   ```
+
+3. **React Query Caching**: API responses are cached for 5 minutes
+   ```typescript
+   staleTime: 5 * 60 * 1000 // 5 minutes
+   ```
+
+4. **Request Timeout**: Prevents hanging requests (30s timeout)
+   ```typescript
+   timeout: 30000 // 30 seconds
+   ```
+
+5. **Optimistic Updates**: React Query mutations invalidate cache for instant UI updates
+
+## Code Quality
+
+- **Clean Code**: Consistent naming conventions and code organization
+- **Type Safety**: Full TypeScript coverage with strict mode
+- **Reusability**: DRY principles with reusable components and hooks
+- **Comments**: Critical paths and performance optimizations are documented
+- **Error Handling**: Comprehensive error handling with user-friendly messages
+- **Loading States**: Loading indicators for all async operations
+
+## Browser Support
+
+- Chrome (last 2 versions)
+- Firefox (last 2 versions)
+- Safari (last 2 versions)
+- Edge (last 2 versions)
+
+## Production Build
+
+To create a production build:
+
+```bash
+npm run build
+```
+
+The optimized build will be created in the `build/` folder. You can serve it with:
+
+```bash
+npx serve -s build
+```
+
+## Deployment
+
+The application can be deployed to any static hosting service:
+
+- **Vercel**: `vercel deploy`
+- **Netlify**: Connect your repository or drag & drop the `build` folder
+- **AWS S3**: Upload the `build` folder contents
+- **GitHub Pages**: Use `gh-pages` package
+
+## Contributing
+
+1. Follow the existing code style
+2. Add comments for complex logic and performance optimizations
+3. Keep components small and focused
+4. Use TypeScript types for all props and state
+5. Test thoroughly before submitting
+
+## License
+
+Apache 2.0
+
+## Support
+
+For issues and questions, please open an issue on GitHub or contact support@sansa.com.
