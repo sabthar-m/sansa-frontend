@@ -6,6 +6,7 @@ const api = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
+  withCredentials: true, // ✅ send cookies automatically for all requests
   // Critical: Set timeout to prevent hanging requests
   timeout: 30000,
 });

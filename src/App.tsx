@@ -9,6 +9,7 @@ import LoadingSpinner from "./components/LoadingSpinner";
 const TicketsList = lazy(() => import("./pages/TicketsList"));
 const TicketDetails = lazy(() => import("./pages/TicketDetails"));
 const TicketForm = lazy(() => import("./pages/TicketForm"));
+const AuthCallback = lazy(() => import("./pages/AuthCallback"));
 
 // Configure React Query client with optimized defaults
 const queryClient = new QueryClient({
@@ -32,6 +33,7 @@ function App() {
           <Suspense fallback={<LoadingSpinner message="Loading page..." />}>
             <Routes>
               <Route path="/" element={<Navigate to="/tickets" replace />} />
+              <Route path="/auth/callback" element={<AuthCallback />} />
               <Route path="/tickets" element={<TicketsList />} />
               <Route path="/tickets/new" element={<TicketForm />} />
               <Route path="/tickets/:id" element={<TicketDetails />} />
