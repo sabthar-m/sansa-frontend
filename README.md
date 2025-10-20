@@ -196,3 +196,4 @@ Apache 2.0
 ## Support
 
 For issues and questions, please open an issue on GitHub or contact support@sansa.com.
+# sansa-frontend
