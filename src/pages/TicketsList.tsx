@@ -1,8 +1,7 @@
-import { useState, useCallback, useMemo, useEffect } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { ticketService } from "@/services/ticketService";
-import { authService } from "@/services/authService";
 import { TicketFilters, TicketResponseDTO } from "@/types/ticket";
 import TicketCard from "@/components/TicketCard";
 import LoadingSpinner from "@/components/LoadingSpinner";
@@ -15,22 +14,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Plus, ChevronLeft, ChevronRight, LogIn, LogOut } from "lucide-react";
+import { Plus, ChevronLeft, ChevronRight } from "lucide-react";
 
 const TicketsList = () => {
   const navigate = useNavigate();
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [filters, setFilters] = useState<TicketFilters>({
     page: 0,
     size: 10,
     sortBy: "id",
     sortDirection: "DESC",
   });
-
-  // Check authentication status on component mount
-  useEffect(() => {
-    setIsAuthenticated(authService.isAuthenticated());
-  }, []);
 
   // Using React Query for efficient data fetching with caching
   // Critical: Prevents unnecessary API calls when navigating back to this page
@@ -96,31 +89,10 @@ const TicketsList = () => {
             Manage and track all your support tickets
           </p>
         </div>
-        <div className="flex gap-3">
-          {isAuthenticated ? (
-            <Button
-              onClick={() => authService.logout()}
-              variant="outline"
-              size="lg"
-            >
-              <LogOut className="mr-2 h-4 w-4" />
-              Logout
-            </Button>
-          ) : (
-            <Button
-              onClick={() => authService.login()}
-              variant="outline"
-              size="lg"
-            >
-              <LogIn className="mr-2 h-4 w-4" />
-              Login
-            </Button>
-          )}
-          <Button onClick={() => navigate("/tickets/new")} size="lg">
-            <Plus className="mr-2 h-4 w-4" />
-            New Ticket
-          </Button>
-        </div>
+        <Button onClick={() => navigate("/tickets/new")} size="lg">
+          <Plus className="mr-2 h-4 w-4" />
+          New Ticket
+        </Button>
       </div>
 
       <div className="flex flex-wrap gap-4 mb-6">

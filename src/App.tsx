@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "sonner";
 import { lazy, Suspense } from "react";
 import LoadingSpinner from "./components/LoadingSpinner";
+import AuthButton from "./components/AuthButton";
 
 // Lazy load pages for better performance
 // Critical: Code splitting reduces initial bundle size and improves First Contentful Paint
@@ -30,6 +31,13 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <Router>
         <div className="min-h-screen bg-background">
+          {/* Persistent header with auth button - always visible */}
+          <header className="border-b bg-background sticky top-0 z-50">
+            <div className="container mx-auto px-4 py-3 flex justify-end">
+              <AuthButton />
+            </div>
+          </header>
+
           <Suspense fallback={<LoadingSpinner message="Loading page..." />}>
             <Routes>
               <Route path="/" element={<Navigate to="/tickets" replace />} />
